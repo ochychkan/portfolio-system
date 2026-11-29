@@ -4,6 +4,8 @@
 
 Стек: Next.js (App Router), TypeScript, Tailwind CSS.
 
+План сайту: [План сайту-портфоліо.pdf](<План сайту-портфоліо.pdf>)
+
 ## Запуск
 
 ```bash

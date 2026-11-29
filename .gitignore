@@ -39,9 +39,6 @@ yarn-error.log*
 # local Claude Code settings
 .claude/settings.local.json
 
-# site plan: kept locally, not published
-/План сайту-портфоліо Ольги Чичкань.pdf
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts
