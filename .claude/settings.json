@@ -7,7 +7,16 @@
       "Bash(vercel deploy --target production *)",
       "Bash(vercel promote *)",
       "Bash(vercel rollback *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(vercel --target=production *)",
+      "PowerShell(vercel --target=production *)",
+      "PowerShell(vercel --prod *)",
+      "PowerShell(vercel deploy --prod *)",
+      "PowerShell(vercel deploy --target=production *)",
+      "PowerShell(vercel deploy --target production *)",
+      "PowerShell(vercel promote *)",
+      "PowerShell(vercel rollback *)",
+      "PowerShell(git push *)"
     ],
     "deny": [
       "Read(./.env*)"
