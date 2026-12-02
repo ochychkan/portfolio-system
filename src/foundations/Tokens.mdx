@@ -1,0 +1,92 @@
+import { Meta, ColorPalette, ColorItem, Typeset, Unstyled } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Усі зразки беруть змінні з блоку `@theme` у `src/app/globals.css`. Значення змінюються тільки там.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="Фон сторінки, картки, плями під іконками" colors={{ '--color-canvas': 'var(--color-canvas)' }} />
+  <ColorItem title="accent" subtitle="Надзаголовок, лінії, рамки, межі полів" colors={{ '--color-accent': 'var(--color-accent)' }} />
+  <ColorItem title="accent-fill" subtitle="Заливка кнопки" colors={{ '--color-accent-fill': 'var(--color-accent-fill)' }} />
+  <ColorItem title="ink" subtitle="Основний текст" colors={{ '--color-ink': 'var(--color-ink)' }} />
+  <ColorItem title="ink-muted" subtitle="Приглушений текст" colors={{ '--color-ink-muted': 'var(--color-ink-muted)' }} />
+  <ColorItem title="danger" subtitle="Текст помилки й межа поля з помилкою" colors={{ '--color-danger': 'var(--color-danger)' }} />
+  <ColorItem title="illustration" subtitle="Декоративні іконки" colors={{ '--color-illustration': 'var(--color-illustration)' }} />
+</ColorPalette>
+
+## Шрифти
+
+Обидва шрифти підключені з `src/app/fonts.ts`. Українські літери в них показуються запасним системним шрифтом.
+
+### font-display
+
+<Typeset fontFamily="var(--font-display)" fontSizes={['var(--text-display)']} fontWeight="var(--text-display--font-weight)" sampleText="Product designer — AaBbCc 0123456789" />
+
+### font-body
+
+<Typeset fontFamily="var(--font-body)" fontSizes={['var(--text-body)']} fontWeight="var(--text-body--font-weight)" sampleText="Product designer — AaBbCc 0123456789" />
+
+## Шкала розмірів
+
+Кожен розмір показано зі своєю жирністю. `text-display` набрано шрифтом `font-display`, решту — `font-body`:
+у `@theme` пара «розмір і шрифт» не задана.
+
+### text-display
+
+<Typeset fontFamily="var(--font-display)" fontSizes={['var(--text-display)']} fontWeight="var(--text-display--font-weight)" sampleText="Design that helps" />
+
+### text-eyebrow
+
+<Typeset fontFamily="var(--font-body)" fontSizes={['var(--text-eyebrow)']} fontWeight="var(--text-eyebrow--font-weight)" sampleText="Selected work" />
+
+### text-card-title
+
+<Typeset fontFamily="var(--font-body)" fontSizes={['var(--text-card-title)']} fontWeight="var(--text-card-title--font-weight)" sampleText="Mobile app for healthy habits" />
+
+### text-body
+
+Також текст кнопки.
+
+<Typeset fontFamily="var(--font-body)" fontSizes={['var(--text-body)']} fontWeight="var(--text-body--font-weight)" sampleText="I design digital services that help people reach their goals." />
+
+### text-nav
+
+<Typeset fontFamily="var(--font-body)" fontSizes={['var(--text-nav)']} fontWeight="var(--text-nav--font-weight)" sampleText="Work · About · Contact" />
+
+## Радіуси
+
+<Unstyled>
+  <div className="grid grid-cols-2 gap-6 bg-canvas p-6 font-body text-body text-ink">
+    <div className="rounded-control border border-accent p-6">rounded-control — кнопки й поля</div>
+    <div className="rounded-card border border-accent p-8">rounded-card — картки</div>
+  </div>
+</Unstyled>
+
+## Пропорції
+
+<Unstyled>
+  <div className="grid grid-cols-2 items-start gap-6 bg-canvas p-6 font-body text-body text-ink">
+    <div className="aspect-cover border border-accent p-4">aspect-cover — обкладинка роботи</div>
+    <div className="aspect-portrait border border-accent p-4">aspect-portrait — портрет</div>
+    <div className="aspect-hero border border-accent p-4">aspect-hero — фон першого екрана</div>
+    <div className="aspect-square border border-accent p-4">aspect-square — квадрат (стандартний)</div>
+  </div>
+</Unstyled>
+
+## Відступи
+
+Дозволені тільки ці кроки. Число в назві — те, що пишеться в класах (`p-4`, `gap-4`).
+
+<Unstyled>
+  <div className="flex items-end gap-6 bg-canvas p-6 font-body text-nav text-ink">
+    <div className="flex flex-col items-center gap-2"><div className="size-2 bg-accent" /><span>2</span></div>
+    <div className="flex flex-col items-center gap-2"><div className="size-3 bg-accent" /><span>3</span></div>
+    <div className="flex flex-col items-center gap-2"><div className="size-4 bg-accent" /><span>4</span></div>
+    <div className="flex flex-col items-center gap-2"><div className="size-6 bg-accent" /><span>6</span></div>
+    <div className="flex flex-col items-center gap-2"><div className="size-8 bg-accent" /><span>8</span></div>
+  </div>
+</Unstyled>
