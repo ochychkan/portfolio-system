@@ -16,7 +16,16 @@
 
 ## Токени
 
-Заповнимо далі.
+Значення живуть тільки в блоці `@theme` у `src/app/globals.css`. Тут лише назви.
+
+- Кольори: `canvas`, `accent`, `accent-fill`, `ink`, `ink-muted`, `danger`, `illustration`. Стандартну палітру Tailwind скинуто.
+- Розміри тексту: `text-display`, `text-eyebrow`, `text-card-title`, `text-body` (також кнопка), `text-nav`. Стандартні скинуто.
+- Шрифти: `font-display`, `font-body` (підключені в `src/app/fonts.ts`).
+- Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки). Стандартні скинуто.
+- Пропорції: `aspect-cover`, `aspect-portrait`, `aspect-hero`; квадрат — стандартний `aspect-square`.
+- Лише для сторінок, не для компонентів: `max-w-page` (`--container-page`), `py-section` / `gap-section` (`--spacing-section`).
+- Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 (`p-4`, `gap-6`).
+- Окремих токенів поверхні й лінії немає: картки — `canvas`, рамки, лінії й межі полів — `accent`.
 
 ## Компоненти
 

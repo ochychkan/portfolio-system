@@ -1,1 +1,66 @@
 @import "tailwindcss";
+
+/*
+ * Токени дизайн-системи. Це єдине джерело значень.
+ * static: усі змінні потрапляють у CSS, навіть ще не використані (потрібно для Storybook).
+ * Відступи окремо не оголошені: беремо тільки кроки 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px).
+ */
+@theme static {
+  /* Кольори */
+  --color-*: initial;
+  --color-canvas: #160b2d; /* фон сторінки, картки, плями під іконками */
+  --color-accent: #9b6ce0; /* надзаголовок, лінії, рамки, межі полів */
+  --color-accent-fill: #6d3ab0; /* заливка кнопки */
+  --color-ink: #f7eee5; /* основний текст */
+  --color-ink-muted: #b3aaae; /* приглушений текст */
+  --color-danger: #ff8066; /* текст помилки й межа поля з помилкою */
+  --color-illustration: #d65e5f; /* декоративні іконки */
+
+  /* Розміри тексту */
+  --text-*: initial;
+
+  --text-display: 3.4375rem; /* 55px */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: 0em;
+  --text-display--font-weight: 700;
+
+  --text-eyebrow: 1.25rem; /* 20px */
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0em;
+  --text-eyebrow--font-weight: 800;
+
+  --text-card-title: 1.25rem; /* 20px */
+  --text-card-title--line-height: 1.3;
+  --text-card-title--letter-spacing: 0em;
+  --text-card-title--font-weight: 500;
+
+  --text-body: 1.125rem; /* 18px, також текст кнопки */
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+
+  --text-nav: 1rem; /* 16px */
+  --text-nav--line-height: 1.3;
+  --text-nav--letter-spacing: 0em;
+  --text-nav--font-weight: 600;
+
+  /* Радіуси */
+  --radius-*: initial;
+  --radius-control: 32px; /* кнопки й поля */
+  --radius-card: 32px; /* картки */
+
+  /* Пропорції картинок */
+  --aspect-cover: 3 / 2; /* обкладинка роботи */
+  --aspect-portrait: 4 / 5; /* портрет */
+  --aspect-hero: 72 / 43; /* фон першого екрана */
+
+  /* Лише для сторінок, не для компонентів */
+  --container-page: 1320px; /* ширина контенту: max-w-page */
+  --spacing-section: 96px; /* відстань між великими секціями: py-section, gap-section */
+}
+
+/* inline: значення посилаються на змінні next/font з fonts.ts */
+@theme static inline {
+  --font-display: var(--next-font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--next-font-body), ui-sans-serif, system-ui, sans-serif;
+}
