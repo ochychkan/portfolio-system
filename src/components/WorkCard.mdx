@@ -1,0 +1,74 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as WorkCardStories from './WorkCard.stories';
+
+<Meta of={WorkCardStories} />
+
+# WorkCard
+
+Картка роботи для списку робіт: обкладинка, назва, короткий опис. Уся картка — одне посилання.
+
+## Параметри
+
+- `title`: назва роботи. Обов'язковий.
+- `description`: короткий опис. Обов'язковий.
+- `cover`: імпортована картинка з `src/assets`. Обов'язковий.
+- `coverAlt`: опис обкладинки для читачів екрана. За замовчуванням порожній.
+- `href`: адреса роботи. Обов'язковий.
+- Решта властивостей посилання Next.js (`target`, `rel`, `prefetch`, `onClick`) передаються далі. `className` не приймається.
+
+## Варіанти і стани
+
+Варіант один. Стани:
+
+- **default** — картка з рамкою.
+- **hover** — рамка світлішає, назва підкреслюється.
+- **focus** — контур довкола картки з проміжком. Видно під час роботи з клавіатури (Tab).
+
+Картка займає всю ширину своєї колонки. Назва й опис мають контраст не менше 4,5:1, контур фокусу — не менше 3:1.
+
+## Токени
+
+- Фон картки: `canvas`.
+- Рамка: `accent` (default), `ink` (hover).
+- Назва: `ink`, `text-card-title`. Опис: `ink-muted`, `text-body`.
+- Шрифт: назва — `font-display`, опис — `font-body`.
+- Контур фокусу: `accent`.
+- Кути: `rounded-card`.
+- Обкладинка: `aspect-cover`.
+- Відступи: кроки `2`, `6`.
+
+## Коли використовувати
+
+- У сітці робіт, коли кожна картка веде на окрему сторінку або проєкт.
+
+## Коли не використовувати
+
+- Якщо всередині потрібні кнопки чи інші посилання: уся картка вже є посиланням.
+- Для тексту без переходу.
+- На іншому фоні, ніж `canvas`, контраст потрібно перевірити заново.
+
+Назва картки — заголовок третього рівня, тому над сіткою має бути заголовок розділу другого рівня.
+
+## Як брати в код
+
+```tsx
+import { WorkCard } from "@/components/WorkCard";
+import cover from "@/assets/work-cover-example.webp";
+
+<WorkCard
+  href="/work/habits"
+  title="Healthy habits app"
+  description="A mobile service that helps people build routines."
+  cover={cover}
+/>
+```
+
+`work-cover-example.webp` — картинка для прикладу. Для справжньої роботи поклади її обкладинку в `src/assets` і імпортуй.
+
+## Спробуй
+
+Перемикачі під зразком змінюють картку. Hover перевіряй мишею, focus — клавішею Tab.
+
+<Canvas of={WorkCardStories.Playground} />
+
+<Controls of={WorkCardStories.Playground} />
