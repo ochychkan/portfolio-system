@@ -8,13 +8,14 @@
 @theme static {
   /* Кольори */
   --color-*: initial;
-  --color-canvas: #160b2d; /* фон сторінки, картки, плями під іконками */
+  --color-canvas: #160b2d; /* фон сторінки, картки */
   --color-accent: #9b6ce0; /* надзаголовок, лінії, рамки, межі полів */
   --color-accent-fill: #6d3ab0; /* заливка кнопки */
   --color-ink: #f7eee5; /* основний текст */
   --color-ink-muted: #b3aaae; /* приглушений текст */
   --color-danger: #ff8066; /* текст помилки й межа поля з помилкою */
   --color-illustration: #d65e5f; /* декоративні іконки */
+  --color-blob: #3f275e; /* плями під іконками */
 
   /* Розміри тексту */
   --text-*: initial;
@@ -23,6 +24,11 @@
   --text-display--line-height: 1;
   --text-display--letter-spacing: 0em;
   --text-display--font-weight: 700;
+
+  --text-display-small: 2rem; /* 32px, заголовки на вузьких екранах */
+  --text-display-small--line-height: 2.5rem; /* 40px */
+  --text-display-small--letter-spacing: 0em;
+  --text-display-small--font-weight: 700;
 
   --text-eyebrow: 1.25rem; /* 20px */
   --text-eyebrow--line-height: 1.3;

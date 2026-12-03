@@ -1,0 +1,49 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as PillarStories from './Pillar.stories';
+
+<Meta of={PillarStories} />
+
+# Pillar
+
+Опора підходу: декоративна іконка на плямі та короткий підпис під нею.
+
+## Параметри
+
+- `label`: підпис. Обов'язковий.
+- `icon`: SVG-компонент з `src/assets`. Обов'язковий.
+- `backdrop`: SVG-компонент плями під іконкою. За замовчуванням немає. Потрібна, лише якщо в картинці іконки плями немає.
+
+## Варіанти і стани
+
+Варіантів і станів немає: компонент не інтерактивний. Картинки показуються у власному розмірі й зменшуються, якщо колонка вужча, але місце під них не вужче за 100 px.
+На вузькому екрані (до брейкпоінта `md`) підпис менший.
+
+## Токени
+
+- Підпис: `ink`, `font-body`; `text-nav` на вузькому екрані, `text-card-title` від `md`.
+- Відступ між іконкою й підписом: крок `2`.
+- Пляма: `blob`. Іконка: `illustration`.
+
+## Коли використовувати
+
+- Щоб назвати кілька принципів підходу в ряд.
+
+## Коли не використовувати
+
+- Для посилань і дій: компонент не натискається.
+- Для роботи з обкладинкою: потрібен `WorkCard`.
+
+## Як брати в код
+
+```tsx
+import { BlobShape, BrainIcon } from "@/assets/hero/art";
+import { Pillar } from "@/components/Pillar";
+
+<Pillar label="Mental wellness" icon={BrainIcon} backdrop={BlobShape} />
+```
+
+## Спробуй
+
+<Canvas of={PillarStories.Playground} />
+
+<Controls of={PillarStories.Playground} />

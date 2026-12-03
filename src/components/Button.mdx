@@ -15,6 +15,7 @@ import * as ButtonStories from './Button.stories';
 - `disabledReason`: текст пояснення під вимкненою кнопкою. За замовчуванням немає.
 - `type`: за замовчуванням `button`. Для надсилання форми — `submit`.
 - `children`: напис на кнопці.
+- `href`: адреса. За замовчуванням немає. Якщо задана, компонент рендерить посилання (`next/link`) з виглядом кнопки; `disabled` і `disabledReason` тоді не приймаються.
 - Решта властивостей HTML-кнопки (`onClick`, `aria-label` тощо) передаються далі. `className` не приймається: вигляд задають тільки `variant` і `size`.
 
 ## Варіанти і стани
@@ -50,11 +51,12 @@ import * as ButtonStories from './Button.stories';
 ## Коли використовувати
 
 - Для дії на сторінці: надіслати, підтвердити, відкрити.
+- З `href` — для головного переходу, який має виглядати як кнопка.
 - `primary` — одна головна дія в блоці; `secondary` — поруч із нею для додаткової.
 
 ## Коли не використовувати
 
-- Для переходу на іншу сторінку чи сайт: потрібне посилання, а не кнопка.
+- Не роби перехід через `onClick`: для переходу передавай `href`.
 - Не вимикай кнопку без `disabledReason`: людина має розуміти, чому дія недоступна.
 - На іншому фоні, ніж `canvas`, контраст потрібно перевірити заново.
 
@@ -66,6 +68,8 @@ import { Button } from "@/components/Button";
 <Button onClick={open}>Get in touch</Button>
 
 <Button variant="secondary" size="large">View work</Button>
+
+<Button href="#contact" size="large">Discuss your project</Button>
 
 <Button type="submit" disabled={!email} disabledReason="Fill in your email to send the message.">
   Send

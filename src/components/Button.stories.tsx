@@ -21,6 +21,12 @@ const meta = {
     },
     disabledReason: { control: "text" },
     children: { control: "text", description: "Напис на кнопці." },
+    href: {
+      control: "text",
+      description:
+        "Адреса. Якщо задана, замість кнопки буде посилання з тим самим виглядом (`disabled` тоді не діє).",
+      table: { defaultValue: { summary: "немає" } },
+    },
     type: {
       control: false,
       description: "Тип HTML-кнопки. Для надсилання форми — `submit`.",
@@ -37,7 +43,7 @@ const meta = {
   },
   parameters: {
     controls: {
-      include: ["variant", "size", "disabled", "disabledReason", "children"],
+      include: ["variant", "size", "disabled", "disabledReason", "children", "href"],
     },
   },
 } satisfies Meta<typeof Button>;
@@ -45,4 +51,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+export const Playground: Story = {
+  render: ({ variant, size, disabled, disabledReason, href, children }) =>
+    href ? (
+      <Button href={href} variant={variant} size={size}>
+        {children}
+      </Button>
+    ) : (
+      <Button
+        variant={variant}
+        size={size}
+        disabled={disabled}
+        disabledReason={disabledReason}
+      >
+        {children}
+      </Button>
+    ),
+};

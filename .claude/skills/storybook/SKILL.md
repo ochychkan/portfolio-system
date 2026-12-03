@@ -18,10 +18,10 @@ Storybook показує токени й компоненти дизайн-си�
 
 Цей розділ описує токени саме цього проєкту. Якщо назви тут не збігаються з `@theme`, правдою вважай `@theme` і скажи студенту, що розділ треба оновити.
 
-- Кольори: `canvas` (фон сторінки, картки, плями під іконками), `accent` (надзаголовок, лінії, рамки, межі полів), `accent-fill` (заливка кнопки), `ink` (основний текст), `ink-muted` (приглушений текст), `danger` (текст помилки й межа поля з помилкою), `illustration` (декоративні іконки). Класи: `bg-canvas`, `text-accent`, `border-accent`, `bg-accent-fill`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`, `text-illustration`. Окремих токенів поверхні й лінії немає.
+- Кольори: `canvas` (фон сторінки, картки), `accent` (надзаголовок, лінії, рамки, межі полів), `accent-fill` (заливка кнопки), `ink` (основний текст), `ink-muted` (приглушений текст), `danger` (текст помилки й межа поля з помилкою), `illustration` (декоративні іконки), `blob` (плями під іконками). Класи: `bg-canvas`, `text-accent`, `border-accent`, `bg-accent-fill`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`, `text-illustration`. Окремих токенів поверхні й лінії немає.
 - Межа поля форми й другорядної кнопки (без заливки): `accent` (контраст не менше 3:1), не `accent-fill`: на `canvas` він не дає 3:1.
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
-- Розміри тексту: `text-display`, `text-eyebrow` (надзаголовок), `text-card-title` (назва картки), `text-body` (основний текст і кнопка), `text-nav` (навігація). Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
+- Розміри тексту: `text-display`, `text-display-small` (заголовки на вузьких екранах), `text-eyebrow` (надзаголовок), `text-card-title` (назва картки), `text-body` (основний текст і кнопка), `text-nav` (навігація). Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
 - Пропорції картинок: `aspect-cover` (обкладинка роботи), `aspect-portrait` (портрет), `aspect-hero` (фон першого екрана); квадрат — стандартний `aspect-square`.
 - Шрифти: `font-display`, `font-body` (підключені в `src/app/fonts.ts`).
 - Розкладка, лише для сторінок, не для компонентів: `max-w-page` (`--container-page`, ширина контенту), `py-section` і `gap-section` (`--spacing-section`, відстань між великими секціями).

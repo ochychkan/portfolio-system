@@ -17,7 +17,7 @@ const base =
 
 const states = {
   default: "border-accent bg-ink text-canvas placeholder:text-accent-fill hover:border-ink",
-  error: "border-danger bg-ink text-canvas placeholder:text-accent-fill",
+  error: "border-danger bg-ink text-canvas placeholder:text-accent-fill hover:border-ink",
   disabled:
     "cursor-not-allowed border-dashed border-ink-muted bg-canvas text-ink-muted placeholder:text-ink-muted",
 };
