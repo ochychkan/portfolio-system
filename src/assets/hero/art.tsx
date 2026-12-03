@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 
 // Картинки з макета як компоненти: так вони беруть кольори з токенів. Контури не змінені.
 
@@ -93,13 +93,15 @@ export function ToggleIcon(props: SVGProps<SVGSVGElement>) {
 }
 
 export function WaveLine(props: SVGProps<SVGSVGElement>) {
+  // Свій id у кожної копії: на сторінці їх кілька.
+  const glowId = useId();
   return (
     <svg aria-hidden="true" preserveAspectRatio="none" overflow="visible" width="1461.7" height="103.873" viewBox="0 0 1461.7 103.873" fill="none" {...props}>
-    <g filter="url(#wave-glow)">
+    <g filter={`url(#${glowId})`}>
     <path d="M10.9263 46.7086C45.8474 19.2932 96.2449 35.775 111.126 56.9893C158.746 87.5379 190.823 76.0822 206.862 56.9893L235.136 41.8133L267.378 24.6787C279.283 19.7831 295.752 21.0555 304.085 37.8964C314.502 58.9476 359.145 55.5207 388.908 76.0822C418.67 96.6438 394.86 86.363 438.512 67.2701C482.163 48.1772 495.06 25.6574 518.87 46.7086C542.68 67.7597 557.949 95.0108 602.7 76.0822C644.368 58.458 678.594 59.9266 683.059 37.8964C687.523 15.8662 723.734 -3.71578 772.842 12.4397C821.949 28.5952 809.052 106.925 858.16 76.0822C940.007 15.8662 955.384 64.3328 991.099 76.0822C1026.81 87.8316 1118.08 67.7597 1121.06 46.7086C1124.04 25.6574 1184.55 9.50195 1223.74 25.6574C1262.93 41.8129 1276.69 35.2179 1309.43 51.3734C1342.16 67.5289 1364.62 67.2701 1372.06 56.9893C1379.5 46.7086 1416.7 43.8119 1450.93 64.3734" strokeWidth="3" className="stroke-accent"/>
     </g>
     <defs>
-    <filter id="wave-glow" x="0" y="1.19209e-07" width="1461.7" height="103.873" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+    <filter id={glowId} x="0" y="1.19209e-07" width="1461.7" height="103.873" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
     <feFlood floodOpacity="0" result="BackgroundImageFix"/>
     <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
     <feOffset dy="5"/>
@@ -116,18 +118,21 @@ export function WaveLine(props: SVGProps<SVGSVGElement>) {
 }
 
 export function WaveFog(props: SVGProps<SVGSVGElement>) {
+  // Свій id у кожної копії: на сторінці їх кілька.
+  const blurId = useId();
+  const gradientId = useId();
   return (
     <svg aria-hidden="true" preserveAspectRatio="none" overflow="visible" width="1980.13" height="506.331" viewBox="0 0 1980.13 506.331" fill="none" {...props}>
-    <g filter="url(#fog-blur)">
-    <path d="M1007.35 45.6379C1113.19 36.3938 1254.22 37.627 1338.45 56.031C1433.74 76.854 1362.54 124.775 1460.83 144.723C1567.11 166.295 1760.84 139.655 1862.85 162.463C1949.33 181.797 1955.37 219.77 1919.4 247.248C1880.66 276.841 1817.13 414.512 1777.27 444.013C1739.94 471.641 1683.33 340.45 1618.56 364.754C1556.08 388.203 1495.31 413.758 1384.38 419.421C1299.17 423.772 1227.4 502.645 1129.3 430.203C1009.06 448.349 972.265 457.998 834.992 465.671C720.537 472.068 567.603 430.43 496.566 407.248C421.468 382.741 384.914 423.775 324.9 396.826C274.978 374.408 270.019 345.095 207.351 324.747C134.224 301.002 28.0237 275.715 41.102 246.001C54.2643 216.096 188.812 199.164 272.228 177.346C340.894 159.387 406.344 140.502 492.37 127.972C572.58 116.289 677.487 119.43 755.673 106.93C855.322 90.9984 895.546 55.4029 1007.35 45.6379Z" fillRule="evenodd" clipRule="evenodd" fill="url(#fog-gradient)"/>
+    <g filter={`url(#${blurId})`}>
+    <path d="M1007.35 45.6379C1113.19 36.3938 1254.22 37.627 1338.45 56.031C1433.74 76.854 1362.54 124.775 1460.83 144.723C1567.11 166.295 1760.84 139.655 1862.85 162.463C1949.33 181.797 1955.37 219.77 1919.4 247.248C1880.66 276.841 1817.13 414.512 1777.27 444.013C1739.94 471.641 1683.33 340.45 1618.56 364.754C1556.08 388.203 1495.31 413.758 1384.38 419.421C1299.17 423.772 1227.4 502.645 1129.3 430.203C1009.06 448.349 972.265 457.998 834.992 465.671C720.537 472.068 567.603 430.43 496.566 407.248C421.468 382.741 384.914 423.775 324.9 396.826C274.978 374.408 270.019 345.095 207.351 324.747C134.224 301.002 28.0237 275.715 41.102 246.001C54.2643 216.096 188.812 199.164 272.228 177.346C340.894 159.387 406.344 140.502 492.37 127.972C572.58 116.289 677.487 119.43 755.673 106.93C855.322 90.9984 895.546 55.4029 1007.35 45.6379Z" fillRule="evenodd" clipRule="evenodd" fill={`url(#${gradientId})`}/>
     </g>
     <defs>
-    <filter id="fog-blur" x="-5.83307e-08" y="2.37805e-07" width="1980.13" height="506.331" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+    <filter id={blurId} x="-5.83307e-08" y="2.37805e-07" width="1980.13" height="506.331" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
     <feFlood floodOpacity="0" result="BackgroundImageFix"/>
     <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
     <feGaussianBlur stdDeviation="20" result="effect1_foregroundBlur_0_26"/>
     </filter>
-    <linearGradient id="fog-gradient" x1="973.238" y1="492.333" x2="972.781" y2="288.863" gradientUnits="userSpaceOnUse">
+    <linearGradient id={gradientId} x1="973.238" y1="492.333" x2="972.781" y2="288.863" gradientUnits="userSpaceOnUse">
     <stop style={{ stopColor: "var(--color-accent)" }}/>
     <stop offset="1" style={{ stopColor: "var(--color-canvas)" }}/>
     </linearGradient>

@@ -9,13 +9,13 @@ import {
   MushroomLogo,
   SunIcon,
   ToggleIcon,
-  WaveFog,
-  WaveLine,
 } from "@/assets/hero/art";
 import background from "@/assets/hero/background.png";
+import { PrototypeIcon, ResearchIcon, ScreensIcon } from "@/assets/process/art";
 import { Button } from "@/components/Button";
 import { Navigation } from "@/components/Navigation";
 import { Pillar } from "@/components/Pillar";
+import { WaveBand } from "@/components/WaveBand";
 
 // Окремих сторінок ще немає, тому пункти ведуть на якорі.
 const menu = [
@@ -28,6 +28,24 @@ const pillars = [
   { label: "Mental wellness", icon: BrainIcon, backdrop: BlobShape },
   { label: "Community", icon: CommunityArt },
   { label: "User Care", icon: CareArt },
+];
+
+const steps = [
+  {
+    label: "Research",
+    icon: ResearchIcon,
+    text: "I explore the people, their goals and similar services to find what really needs solving.",
+  },
+  {
+    label: "Prototypes",
+    icon: PrototypeIcon,
+    text: "I turn findings into user flows, wireframes and a clickable prototype in Figma.",
+  },
+  {
+    label: "Screens",
+    icon: ScreensIcon,
+    text: "I design clear, responsive screens with consistent typography, colors and care.",
+  },
 ];
 
 export default function Home() {
@@ -97,11 +115,7 @@ export default function Home() {
         </div>
 
         <div className="relative pb-8 lg:absolute lg:inset-x-0 lg:bottom-0">
-          <WaveFog
-            className="pointer-events-none absolute top-0 -left-2/13 h-auto w-11/8 max-w-none -translate-y-1/9 -rotate-179"
-          />
-          <div className="relative">
-            <WaveLine className="pointer-events-none absolute inset-x-0 top-0 h-auto w-full" />
+          <WaveBand>
             <ul className="relative mx-auto flex items-start justify-between px-2 md:w-2/3 md:px-6 lg:pb-8">
               {pillars.map((pillar) => (
                 <li key={pillar.label} className="min-w-25 flex-1 md:flex-none">
@@ -109,13 +123,40 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
+          </WaveBand>
         </div>
       </div>
 
       {/* Місця для наступних блоків: на них ведуть меню й кнопка. */}
       <section id="about" aria-label="About me" />
       <section id="cases" aria-label="Projects" />
+
+      <section id="process" aria-labelledby="process-title" className="pt-section">
+        <div className="mx-auto flex max-w-page flex-col items-center gap-8 px-4 pb-8 md:px-8">
+          <div className="flex w-full flex-col items-center gap-4 text-center">
+            <p className="self-start font-body text-eyebrow text-accent">HOW I WORK</p>
+            <h2 id="process-title" className="font-display text-display-small text-ink">
+              My design process
+            </h2>
+          </div>
+          <ol className="grid w-full gap-6 lg:grid-cols-3">
+            {steps.map(({ text, ...step }) => (
+              <li
+                key={step.label}
+                className="flex flex-col items-center gap-4 rounded-card border-2 border-accent p-6 text-center"
+              >
+                <Pillar {...step} backdrop={BlobShape} />
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <Button href="#contact" size="large">
+            Write to me
+          </Button>
+        </div>
+        <WaveBand />
+      </section>
+
       <section id="contact" aria-label="Contacts" />
     </main>
   );
