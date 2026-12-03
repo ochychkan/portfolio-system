@@ -45,7 +45,7 @@
 | Клас | Де |
 | --- | --- |
 | `text-display` | головний заголовок на широкому екрані |
-| `text-display-small` | заголовки на вузьких екранах: `text-display-small md:text-display` |
+| `text-display-small` | заголовки секцій на всіх ширинах; головний заголовок на вузькому екрані: `text-display-small md:text-display` |
 | `text-eyebrow` | надзаголовок |
 | `text-card-title` | назва картки; підпис `Pillar` від `md` |
 | `text-body` | основний текст і кнопка (заданий на `body`) |
@@ -85,7 +85,7 @@
 ### Компоненти й стани
 
 - Використовуй готові компоненти замість нових.
-- Кожен інтерактивний елемент має стани default, hover, focus і disabled; поле форми — ще й помилку.
+- Кожен інтерактивний елемент має стани default, hover і focus. Стан disabled потрібен кнопкам дії й полям форми; посиланням (зокрема `Button` з `href`) і кнопці-бургеру — ні. Поле форми має ще й помилку.
 - Фокус: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`.
 - Вимкнена кнопка — через `aria-disabled`, не атрибут `disabled`, і з поясненням (`disabledReason`).
 - Контраст: текст — не менше 4,5:1, межі й контур фокусу — не менше 3:1. На іншому фоні, ніж `canvas`, перевіряй заново.
