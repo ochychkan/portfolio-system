@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Збудований Storybook: згенеровані файли не перевіряємо.
+    "public/storybook/**",
   ]),
   ...storybook.configs["flat/recommended"],
 ]);
