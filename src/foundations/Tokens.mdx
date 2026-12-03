@@ -92,6 +92,21 @@ import { Meta, ColorPalette, ColorItem, Typeset, Unstyled } from '@storybook/add
   </div>
 </Unstyled>
 
+## Розкладка
+
+Лише для сторінок, не для компонентів.
+
+<Unstyled>
+  <div className="flex flex-col gap-6 bg-canvas p-6 font-body text-body text-ink">
+    <div className="w-full max-w-page border border-accent p-4">max-w-page — ширина контенту (на вузькому екрані блок займає всю доступну ширину)</div>
+    <div className="border border-accent px-4 py-section">py-section — вертикальний відступ великої секції</div>
+    <div className="flex flex-col gap-section">
+      <div className="border border-accent p-4">gap-section — відстань між великими секціями</div>
+      <div className="border border-accent p-4">наступна секція</div>
+    </div>
+  </div>
+</Unstyled>
+
 ## Відступи
 
 Дозволені тільки ці кроки. Число в назві — те, що пишеться в класах (`p-4`, `gap-4`).
