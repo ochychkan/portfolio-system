@@ -106,5 +106,6 @@
 ## Посилання
 
 - План сайту: [План сайту-портфоліо.pdf](<План сайту-портфоліо.pdf>)
-- Storybook (локально): http://localhost:6006 після `npm run storybook`. Опублікованої адреси ще немає.
+- Storybook (локально): http://localhost:6006 після `npm run storybook`.
+- Storybook (опублікований): https://portfolio-system-beta.vercel.app/storybook/ — збирається разом із сайтом під час `npm run build`.
 - Сторінка токенів у Storybook: `Foundations/Tokens` (`src/foundations/Tokens.mdx`).
